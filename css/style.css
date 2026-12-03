@@ -2345,3 +2345,153 @@ textarea:focus {
     order: 3;
   }
 }
+
+/* ========================================
+   Footer Ask AI Shortcut
+   ======================================== */
+.footer-ask-ai {
+  padding: 0.95rem 1.25rem 1.1rem 0;
+  background: linear-gradient(110deg, transparent 0%, rgba(191, 219, 254, 0.22) 55%, rgba(147, 197, 253, 0.48) 100%);
+  text-align: left;
+}
+
+[data-theme="dark"] .footer-ask-ai {
+  background: linear-gradient(110deg, transparent 0%, rgba(147, 197, 253, 0.05) 55%, rgba(147, 197, 253, 0.13) 100%);
+}
+
+.ask-ai-heading {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0 0 0.7rem;
+}
+
+.ask-ai-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ask-ai-platforms {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ask-ai-btn {
+  --ai-hover-color: var(--accent);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  color: var(--text-primary);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: transform var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.ask-ai-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  display: block;
+}
+
+.ask-ai-chatgpt { --ai-hover-color: #10a37f; }
+.ask-ai-claude { --ai-hover-color: #d97757; }
+.ask-ai-gemini { --ai-hover-color: #4285f4; }
+.ask-ai-perplexity { --ai-hover-color: #1fb8cd; }
+.ask-ai-deepseek { --ai-hover-color: #4d6bfe; }
+
+[data-theme="dark"] .ask-ai-gemini { --ai-hover-color: #7aaeff; }
+[data-theme="dark"] .ask-ai-deepseek { --ai-hover-color: #7890ff; }
+
+.ask-ai-btn:hover,
+.ask-ai-btn:focus-visible {
+  opacity: 1;
+  color: var(--ai-hover-color);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.ask-ai-btn:focus-visible {
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.55);
+}
+
+.ask-ai-btn::before,
+.ask-ai-btn::after {
+  position: absolute;
+  left: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 20;
+}
+
+.ask-ai-btn::after {
+  content: attr(data-tooltip);
+  top: calc(100% + 7px);
+  transform: translate(-50%, -4px);
+  padding: 0.18rem 0.48rem;
+  border-radius: 5px;
+  background: #18202c;
+  color: #f8fafc;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .ask-ai-btn::after {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.ask-ai-btn::before {
+  content: '';
+  top: calc(100% + 2px);
+  transform: translate(-50%, -4px);
+  border: 5px solid transparent;
+  border-bottom-color: #18202c;
+}
+
+[data-theme="dark"] .ask-ai-btn::before {
+  border-bottom-color: #f1f5f9;
+}
+
+.ask-ai-btn:hover::before,
+.ask-ai-btn:hover::after,
+.ask-ai-btn:focus-visible::before,
+.ask-ai-btn:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ask-ai-feedback {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .footer-ask-ai {
+    padding: 0.85rem 0.75rem 1rem 0;
+  }
+  .ask-ai-platforms {
+    gap: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-ai-btn,
+  .ask-ai-btn::before,
+  .ask-ai-btn::after {
+    transition: opacity 0.15s ease;
+  }
+  .ask-ai-btn:hover,
+  .ask-ai-btn:focus-visible {
+    transform: none;
+  }
+}

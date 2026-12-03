@@ -84,6 +84,7 @@ function initializePortfolio() {
 
   initScrollTop();
   initScrollProgress();
+  initAskAi();
 
   // Prevent iframe ghost clicks during scroll
   let isScrollingTimeout;
@@ -950,4 +951,81 @@ document.addEventListener('keydown', (e) => {
 // ========================================
 // Populate Videos
 // ========================================
+
+// ========================================
+// Ask AI Shortcut
+// ========================================
+const ASK_AI_PROMPT = 'who is tazim hossen';
+
+function copyTextSynchronously(text) {
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '-9999px';
+    textarea.style.left = '-9999px';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.focus({ preventScroll: true });
+    textarea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function copyPromptToClipboard(text) {
+  if (copyTextSynchronously(text)) {
+    return true;
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+  return false;
+}
+
+function initAskAi() {
+  const buttons = document.querySelectorAll('.ask-ai-btn');
+  const statusEl = document.getElementById('ask-ai-status');
+  if (!buttons.length || !statusEl) return;
+
+  const encoded = encodeURIComponent(ASK_AI_PROMPT);
+  const urlBuilders = {
+    chatgpt: () => `https://chatgpt.com/?q=${encoded}`,
+    claude: () => `https://claude.ai/new?q=${encoded}`,
+    gemini: () => 'https://gemini.google.com/app',
+    perplexity: () => `https://www.perplexity.ai/search?q=${encoded}`,
+    deepseek: () => 'https://chat.deepseek.com/'
+  };
+
+  let resetTimer;
+
+  buttons.forEach((btn) => {
+    const id = btn.dataset.ai;
+    if (id && urlBuilders[id]) {
+      btn.href = urlBuilders[id]();
+    }
+
+    btn.addEventListener('click', async () => {
+      if (btn.dataset.prefill === 'true') return;
+
+      const copied = await copyPromptToClipboard(ASK_AI_PROMPT);
+      if (copied) {
+        statusEl.textContent = 'Prompt copied — paste with Ctrl+V';
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          statusEl.textContent = '';
+        }, 4000);
+      }
+    });
+  });
+}
 
