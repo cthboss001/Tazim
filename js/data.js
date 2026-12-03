@@ -128,7 +128,7 @@ const portfolioData = {
       docLink: "forumbd.html",
       live: "https://forumbd.online",
       category: ["fullstack"],
-      isFlagship: true
+      isFlagship: false
     },
     {
       title: "texAi",
@@ -138,7 +138,7 @@ const portfolioData = {
       docLink: "texai.html",
       github: "https://github.com/cthboss001/texai",
       category: ["desktop", "fullstack"],
-      isFlagship: true
+      isFlagship: false
     },
     {
       title: "IntCart",
