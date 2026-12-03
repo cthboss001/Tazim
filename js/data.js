@@ -3,10 +3,10 @@ const portfolioData = {
   personal: {
     name: "Tazim Hossen",
     title: "Computer Science Undergraduate, Daffodil International University",
-    tagline: ["Problem Solver", "Full-Stack Development"],
-    heroDescription: "I build full-stack, backend, and real-time systems.",
-    bio: "I'm Tazim Hossen, a computer science undergraduate at Daffodil International University. I build full-stack and real-time systems: a private messaging platform with web and native Android clients that my friends and I use every day, an e-commerce platform running my own business, and a Windows desktop application with 15 releases shipped.",
-    objective: "Most of what I know I learned by building things and then having to keep them working: ordering messages correctly when a client reconnects, getting WebRTC calls to connect on mobile carrier networks, and keeping a checkout from overselling under concurrent orders.",
+    tagline: ["Problem Solver", "Full-Stack & Systems"],
+    heroDescription: "I build full-stack, local-first, and real-time systems.",
+    bio: "I'm Tazim Hossen, a computer science undergraduate at Daffodil International University. I build local-first, full-stack, and real-time software: an explainable goal-tracking and digital wellbeing workspace with a deterministic TypeScript engine and 3D Three.js environments (Telos, my Final Year Design Project), a private messaging platform across web and native Android (Thunder), a community forum for Bangladesh, an e-commerce platform, and Windows desktop tools.",
+    objective: "Most of what I know I learned by building real systems and fixing what breaks in practice: keeping a state-space progress engine deterministic with zero external dependencies, enforcing architectural boundaries in CI, ordering messages cleanly across reconnects, and getting WebRTC calls through mobile CGNATs.",
     email: "contact@tazim.dev",
     phone: "",
     location: "Dhaka, Bangladesh",
@@ -30,6 +30,7 @@ const portfolioData = {
       duration: "2023 - 2027",
       logo: "🎓",
       achievements: [
+        "Final Year Design Project (Phase-I): Telos, a deterministic goal-sufficiency engine & digital wellbeing platform (mytelos.space)",
         "1st Runners-up at Project Showcase ( Data Structure )"
       ]
     },
@@ -42,16 +43,20 @@ const portfolioData = {
       { name: "TypeScript", icon: "fa-solid fa-code" },
       { name: "JavaScript", icon: "fa-brands fa-js" },
       { name: "Kotlin", icon: "fa-solid fa-code" },
+      { name: "C#", icon: "fa-solid fa-code" },
       { name: "C++", icon: "fa-solid fa-code" },
       { name: "C", icon: "fa-solid fa-code" },
       { name: "Python", icon: "fa-brands fa-python" }
     ],
     frontend: [
-      { name: "Next.js", icon: "fa-brands fa-react" },
       { name: "React", icon: "fa-brands fa-react" },
+      { name: "Next.js", icon: "fa-brands fa-react" },
+      { name: "Vite", icon: "fa-solid fa-bolt" },
+      { name: "Three.js", icon: "fa-solid fa-cubes" },
       { name: "Tailwind CSS", icon: "fa-brands fa-css3-alt" },
       { name: "Zustand", icon: "fa-solid fa-layer-group" },
-      { name: "PWA", icon: "fa-solid fa-mobile-screen" }
+      { name: "PWA", icon: "fa-solid fa-mobile-screen" },
+      { name: "WebExtensions", icon: "fa-solid fa-puzzle-piece" }
     ],
     mobile: [
       { name: "Jetpack Compose", icon: "fa-brands fa-android" },
@@ -71,11 +76,18 @@ const portfolioData = {
     ],
     database: [
       { name: "PostgreSQL", icon: "fa-solid fa-database" },
+      { name: "IndexedDB (Dexie)", icon: "fa-solid fa-hard-drive" },
       { name: "SQLite", icon: "fa-solid fa-database" },
       { name: "MySQL", icon: "fa-solid fa-database" },
       { name: "Supabase", icon: "fa-solid fa-bolt" }
     ],
     tools: [
+      { name: "Vitest", icon: "fa-solid fa-vial" },
+      { name: "Biome", icon: "fa-solid fa-check-double" },
+      { name: "Cloudflare Pages", icon: "fa-solid fa-cloud" },
+      { name: "GitHub Actions", icon: "fa-solid fa-gears" },
+      { name: "MediaPipe", icon: "fa-solid fa-eye" },
+      { name: "PDF.js", icon: "fa-solid fa-file-pdf" },
       { name: "Vercel", icon: "fa-solid fa-rocket" },
       { name: "Fly.io", icon: "fa-solid fa-plane" },
       { name: "Cloudflare R2", icon: "fa-solid fa-cloud" },
@@ -87,6 +99,17 @@ const portfolioData = {
   },
 
   projects: [
+    {
+      title: "Telos",
+      description: "A local-first digital wellbeing and goal-tracking platform built for my Final Year Design Project. Combines a zero-dependency TypeScript engine (Kalman filter, Earned Schedule & closed-form MINMAX allocation) with focus timers, an offline PDF/SM-2 study desk, calm breathing, Three.js 3D spaces, on-device TTS/vision, a Chrome/Edge/Firefox focus extension, and optional Thunder sync across 2,730 passing tests and 67 ADRs.",
+      image: "assets/images/telos-garden.jpg",
+      technologies: ["TypeScript", "React 19", "Vite 8", "Three.js", "Tailwind CSS 4", "IndexedDB", "PDF.js", "MediaPipe", "Kokoro TTS", "WebExtensions", "Vitest 5", "Cloudflare Pages"],
+      docLink: "telos.html",
+      live: "https://mytelos.space",
+      category: ["fullstack"],
+      isFlagship: true,
+      isLead: true
+    },
     {
       title: "Thunder ⚡",
       description: "A private, invite-only real-time messaging platform built end-to-end, NestJS REST + Socket.IO API, a Next.js web client, and a native Kotlin/Jetpack Compose Android app sharing the same backend contract. Includes WebRTC 1-on-1 calls with Cloudflare TURN, SFU-powered group calls, FCM push, Neon Postgres, and Cloudflare R2 storage. Features DMs, group chats, voice notes (ffmpeg-transcoded for iOS), read receipts, reactions, and self-destructing messages, all at zero hosting cost.",

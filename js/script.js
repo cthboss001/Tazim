@@ -597,7 +597,7 @@ function populateProjects() {
   portfolioData.projects.forEach((project, index) => {
 
     const card = document.createElement('div');
-    card.className = `project-card hidden-anim ${project.isFlagship ? 'flagship-card' : ''}`;
+    card.className = `project-card hidden-anim ${project.isFlagship ? 'flagship-card' : ''} ${project.isLead ? 'project-lead' : ''}`;
     card.setAttribute('data-category', project.category.join(' '));
     card.style.transitionDelay = `${index * 0.1}s`;
     
